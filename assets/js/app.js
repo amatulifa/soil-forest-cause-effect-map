@@ -111,7 +111,8 @@ function loops() {
 /* ---------- drawing ---------- */
 var svg = $('#ring'), wrap = $('#ringwrap'), PW = 112, PH = 36, POS = {}, G = null;
 function geom(W, H) {
-  var cx = W / 2, cy = H / 2, rx = cx - PW / 2 - 14, ry = cy - PH / 2 - 14, S = 8000, pts = [];
+  /* the centre sits a little left and down, so the result badges on the right and top edges keep the same margin */
+  var cx = W / 2 - 4, cy = H / 2 + 4, rx = W / 2 - PW / 2 - 22, ry = H / 2 - PH / 2 - 22, S = 8000, pts = [];
   for (var i = 0; i < S; i++) {
     /* a superellipse: a rounded rectangle that uses the corners of the drawing */
     var t = -Math.PI / 2 + i / S * 2 * Math.PI, c = Math.cos(t), sn = Math.sin(t), e = 2 / 5;
@@ -150,11 +151,13 @@ function edgeD(e) {
   return 'M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) + 'Q' + c.x.toFixed(1) + ' ' + c.y.toFixed(1) + ' ' + b.x.toFixed(1) + ' ' + b.y.toFixed(1);
 }
 function draw() {
-  var W = Math.max(860, Math.round(wrap.clientWidth - 2)), N = NODES.length, H;
+  /* laid out at least 820 wide, then scaled to fit the box; on phones the Zoom button shows it at full size */
+  var cw = Math.round(wrap.clientWidth - 2), W = Math.max(820, cw), N = NODES.length, H;
   G = layout(W, N); H = G.H;
   NODES.forEach(function (n, i) { var pt = G.slots[i]; POS[n.id] = { x: pt[0], y: pt[1] }; });
   svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('width', W); svg.setAttribute('height', H);
-  svg.style.minWidth = W + 'px';
+  svg.style.minWidth = ZOOM && cw < W ? W + 'px' : '0px';
+  $('.hintrow').hidden = cw >= 640;
   var mk = function (id, col) { return '<marker id="' + id + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="' + col + '"/></marker>'; };
   var s = '<defs>' + mk('ap', 'var(--pos)') + mk('am', 'var(--neg)') + mk('az', 'var(--dep)') + '</defs><g class="eds">';
   var act = ALLE.filter(function (e) { return ON[e.f] && ON[e.t]; });
@@ -193,7 +196,13 @@ svg.addEventListener('mouseover', function (ev) {
 svg.addEventListener('mouseleave', function () { if (hov) { hov = null; paint(); } });
 
 /* ---------- view ---------- */
-var VIEW = null;
+var VIEW = null, ZOOM = false;
+$('#zoom').addEventListener('click', function () {
+  ZOOM = !ZOOM; this.setAttribute('aria-pressed', String(ZOOM)); this.textContent = ZOOM ? 'Whole map' : 'Zoom in';
+  svg.style.minWidth = ZOOM ? svg.getAttribute('width') + 'px' : '0px';
+  $('.hint').textContent = ZOOM ? 'Scroll the map sideways to see all of it.' : 'Tap Zoom in to read the labels.';
+  if (ZOOM) wrap.scrollLeft = (wrap.scrollWidth - wrap.clientWidth) / 2;
+});
 function compute() {
   var v = { hi: {}, on: {}, keep: null, badge: {}, sel: {}, end: {} };
   var keepAll = function (obj) { v.keep = v.keep || {}; Object.keys(obj).forEach(function (id) { v.keep[id] = 1; }); };
@@ -551,7 +560,7 @@ function refList() {
       (title ? ' · <a href="https://scholar.google.com/scholar?q=' + encodeURIComponent(title) + '" target="_blank" rel="noopener">find it</a>' : '') + '</small></li>';
   }).join('');
   var url = location.origin && location.origin !== 'null' ? location.origin + location.pathname : 'https://github.com/';
-  $('#cite').textContent = 'Ramzan, W., Jameel, A. (' + new Date().getFullYear() + '). Soil–Forest Cause–Effect Map: an interactive map of causes and effects in temperate forest soils. ' + url;
+  $('#cite').textContent = 'Ramzan, W. (' + new Date().getFullYear() + '). Soil–Forest Cause–Effect Map: an interactive map of causes and effects in temperate forest soils. ' + url;
 }
 
 /* links to sections scroll without replacing the view stored in the address */

@@ -6,7 +6,7 @@
 <title>Soil–Forest Cause–Effect Map</title>
 <meta name="description" content="An interactive map of how climate, topography, trees, management and soil properties affect each other in temperate forests. Follow any change along every chain of arrows, with a mechanism and sources for each arrow.">
 <script>try{if(localStorage.getItem("cem-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/style.css?v=1">
+<link rel="stylesheet" href="assets/css/style.css?v=2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%234a7d12' stroke-width='3'/%3E%3Ccircle cx='16' cy='4' r='3.5' fill='%231d64b0'/%3E%3Ccircle cx='26.4' cy='22' r='3.5' fill='%23bf2a6b'/%3E%3Ccircle cx='5.6' cy='22' r='3.5' fill='%23a8650a'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -59,7 +59,7 @@
   <div class="chips" id="chips"><span>Categories (click to hide):</span></div>
   <div class="mapgrid">
     <div>
-      <p class="hint">Scroll the map sideways to see all of it.</p>
+      <div class="hintrow" hidden><p class="hint">Tap Zoom in to read the labels.</p><button type="button" class="btn" id="zoom" aria-pressed="false">Zoom in</button></div>
       <div class="ringwrap" id="ringwrap"><svg class="ring" id="ring" role="group" aria-label="Ring of boxes connected by arrows"></svg></div>
       <div class="legend" aria-hidden="true">
         <span><svg viewBox="0 0 34 14"><line x1="2" y1="7" x2="32" y2="7" stroke="var(--pos)" stroke-width="2.5"/></svg>+ more gives more</span>
@@ -114,11 +114,11 @@
 </main>
 
 <footer><div class="wrap">
-  <p>Created by Waleed Ramzan (Design and Initial Idea) & Amatul Jameel (Review, Hosting and Management). It grew out of a project in the Landscape Ecology Project Seminar 2026/27 at the University of Göttingen. Ring layout after Mulder’s chart of nutrient interactions. Code under the MIT licence, content under CC BY 4.0.</p>
+  <p>Created by Waleed Ramzan. It grew out of a project in the Landscape Ecology Project Seminar 2026/27 at the University of Göttingen. Ring layout after Mulder’s chart of nutrient interactions. Code under the MIT licence, content under CC BY 4.0.</p>
 </div></footer>
 
 <script src="data/network.js?v=1"></script>
-<script src="assets/js/app.js?v=1"></script>
+<script src="assets/js/app.js?v=2"></script>
 <script>
 /* shows a red notice if a file of the site did not load (for example after an incomplete upload) */
 (function () {
