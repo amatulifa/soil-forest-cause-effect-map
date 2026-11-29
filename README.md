@@ -120,7 +120,7 @@ If a red bar at the top of the page says that files did not load, a folder is mi
 - Code (`index.html`, `assets/`): [MIT](LICENSE).
 - Content (the boxes, arrows and texts in `data/network.js`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reuse it freely with credit.
 
-> Ramzan, W. (2026). Soil–Forest Cause–Effect Map: an interactive map of causes and effects in temperate forest soils. https://amatulifa.github.io/soil-forest-cause-effect-map/
+> Ramzan, W., Jameel, A. (2026). Soil–Forest Cause–Effect Map: an interactive map of causes and effects in temperate forest soils. https://amatulifa.github.io/soil-forest-cause-effect-map/
 
 ## Credits
 
