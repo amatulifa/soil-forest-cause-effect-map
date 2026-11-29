@@ -82,7 +82,7 @@ select,input[type=search]{border:1px solid var(--line);background:var(--bg);bord
 .ed.lo{opacity:.05}
 .hit{fill:none;stroke:transparent;stroke-width:12;cursor:pointer;pointer-events:stroke}
 .nd{cursor:pointer;outline:none}
-.nd rect{fill:var(--bg);stroke-width:2}
+.nd rect.bx{fill:var(--bg);stroke-width:2}
 .nd .cb{stroke:none}
 .nd:hover rect.bx,.nd:focus-visible rect.bx{stroke-width:3.5}
 .nd:focus-visible rect.bx{stroke:var(--acc)}
