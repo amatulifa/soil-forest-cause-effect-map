@@ -564,8 +564,8 @@ function refList() {
     return '<li id="ref-' + k + '">' + esc(REFS[k]) + ' <small>· ' + (use[k] || 0) + ' arrow' + (use[k] === 1 ? '' : 's') +
       (srcLink(k) ? ' · ' + srcLink(k) : '') + '</small></li>';
   }).join('');
-  var url = location.origin && location.origin !== 'null' ? location.origin + location.pathname : 'https://github.com/';
-  $('#cite').textContent = 'Ramzan, W., Jameel, A. (' + new Date().getFullYear() + '). Soil–Forest Cause–Effect Map: an interactive map of causes and effects in temperate forest soils. ' + url;
+  /* the DOI covers all versions and always resolves to the latest one */
+  $('#cite').innerHTML = 'Ramzan, W., Jameel, A. (2026). Soil–Forest Cause–Effect Map: an interactive map of causes and effects in temperate forest soils. Zenodo. <a href="https://doi.org/10.5281/zenodo.24640034">https://doi.org/10.5281/zenodo.24640034</a>';
 }
 
 /* links to sections scroll without replacing the view stored in the address */

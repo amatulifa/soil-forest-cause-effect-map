@@ -1,5 +1,7 @@
 # Soil–Forest Cause–Effect Map
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24640034.svg)](https://doi.org/10.5281/zenodo.24640034)
+
 An interactive map of how climate, topography, trees, management and soil properties affect each other in temperate forests. Pick any factor and follow a change along every chain of arrows, find what drives it, trace the routes between two factors, or list the feedback loops. Every arrow has a short mechanism and published sources.
 
 **Open the map:** https://waleedsoil.github.io/soil-forest-cause-effect-map/
@@ -125,9 +127,9 @@ If a red bar at the top of the page says that files did not load, a folder is mi
 - Code (`index.html`, `assets/`): [MIT](LICENSE).
 - Content (the boxes, arrows and texts in `data/network.js`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reuse it freely with credit.
 
-> Ramzan, W., Jameel, A. (2026). Soil–Forest Cause–Effect Map: an interactive map of causes and effects in temperate forest soils (version 1.0.0). https://waleedsoil.github.io/soil-forest-cause-effect-map/
+> Ramzan, W., Jameel, A. (2026). Soil–Forest Cause–Effect Map: an interactive map of causes and effects in temperate forest soils (version 1.0.0). Zenodo. https://doi.org/10.5281/zenodo.24640034
 
-GitHub shows the same citation under **Cite this repository** (from `CITATION.cff`). Once the Zenodo DOI exists, it will be added here.
+The DOI above covers all versions and always opens the latest one. To cite exactly version 1.0.0, use https://doi.org/10.5281/zenodo.24640035. GitHub shows the same citation under **Cite this repository** (from `CITATION.cff`).
 
 ## Credits
 

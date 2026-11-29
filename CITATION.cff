@@ -4,15 +4,23 @@ type: software
 title: "Soil–Forest Cause–Effect Map: an interactive map of causes and effects in temperate forest soils"
 version: 1.0.0
 date-released: "2026-11-29"
+doi: 10.5281/zenodo.24640034
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24640034
+    description: "All versions (concept DOI): always resolves to the latest version"
+  - type: doi
+    value: 10.5281/zenodo.24640035
+    description: "Version 1.0.0"
 authors:
   - family-names: Ramzan
     given-names: Waleed
     affiliation: "University of Göttingen"
-    # orcid: "https://orcid.org/0000-0000-0000-0000"
+    orcid: "https://orcid.org/0009-0006-9274-645X"
   - family-names: Jameel
     given-names: Amatul
     affiliation: "University of Göttingen"
-    # orcid: "https://orcid.org/0000-0000-0000-0000"
+    orcid: "https://orcid.org/0009-0000-2364-0578"
 abstract: >-
   An interactive, browser-based map of how climate, topography, trees,
   forest management and soil properties affect each other in temperate
