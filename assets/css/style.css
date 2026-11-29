@@ -44,6 +44,8 @@ button,select,input{font:inherit;color:inherit}
 .lead{font-size:clamp(17px,1.6vw,19px);color:var(--mut);max-width:880px}
 .stats{display:flex;gap:22px;flex-wrap:wrap;color:var(--mut);font-size:15px;margin-top:4px}
 .stats b{color:var(--ink);font-size:20px;margin-right:4px}
+.vnote{max-width:880px;margin:14px 0 0;padding:9px 13px;border-left:3px solid var(--c-phys);background:var(--pan);font-size:15px;color:var(--mut)}
+.vnote b{color:var(--ink)}
 
 /* toolbar */
 .tools{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:end;padding:16px 0 10px}

@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this map, please cite it as below."
+type: software
+title: "Soil–Forest Cause–Effect Map: an interactive map of causes and effects in temperate forest soils"
+version: 1.0.0
+date-released: "2026-11-29"
+authors:
+  - family-names: Ramzan
+    given-names: Waleed
+    affiliation: "University of Göttingen"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+  - family-names: Jameel
+    given-names: Amatul
+    affiliation: "University of Göttingen"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+abstract: >-
+  An interactive, browser-based map of how climate, topography, trees,
+  forest management and soil properties affect each other in temperate
+  forests. It contains 42 factors and 110 signed cause–effect links, each
+  with a short mechanism and published sources. Users can follow the
+  effects of a change along chains of links, find the causes of a factor,
+  trace all chains between two factors and list feedback loops. Version
+  1.0.0: sources were chosen by the authors; a systematic review of the
+  evidence for every link is in progress. The code is under the MIT
+  licence; the content in data/network.js is under CC BY 4.0.
+keywords:
+  - soil science
+  - forest ecology
+  - cause-effect map
+  - causal network
+  - teaching tool
+  - soil acidification
+  - soil organic matter
+license: MIT
+repository-code: "https://github.com/waleedsoil/soil-forest-cause-effect-map"
+url: "https://waleedsoil.github.io/soil-forest-cause-effect-map/"

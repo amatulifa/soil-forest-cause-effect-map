@@ -6,7 +6,7 @@
 <title>Soil–Forest Cause–Effect Map</title>
 <meta name="description" content="An interactive map of how climate, topography, trees, management and soil properties affect each other in temperate forests. Follow any change along every chain of arrows, with a mechanism and sources for each arrow.">
 <script>try{if(localStorage.getItem("cem-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/style.css?v=3">
+<link rel="stylesheet" href="assets/css/style.css?v=4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%234a7d12' stroke-width='3'/%3E%3Ccircle cx='16' cy='4' r='3.5' fill='%231d64b0'/%3E%3Ccircle cx='26.4' cy='22' r='3.5' fill='%23bf2a6b'/%3E%3Ccircle cx='5.6' cy='22' r='3.5' fill='%23a8650a'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -35,6 +35,7 @@
   <h1>Soil–Forest Cause–Effect Map</h1>
   <p class="lead">How climate, topography, trees, management and soil properties affect each other in temperate forests. Pick any box and follow a change along every chain of arrows, find what drives it, trace the routes between two boxes, or list the feedback loops. Each arrow has a mechanism and its sources.</p>
   <div class="stats" id="stats"></div>
+  <p class="vnote"><b>Version 1.0.</b> The sources for the arrows were chosen by the authors, not yet found by a systematic search, and many arrows rest on textbooks only. A systematic review of the evidence for every arrow is in progress; until then, treat the map as a well-referenced draft.</p>
 </div></section>
 
 <section id="map"><div class="wrap">
@@ -97,6 +98,7 @@
     <div>
       <h4>What it can and cannot tell you</h4>
       <p>The map shows <b>directions, not sizes</b>. When chains disagree, the signs alone cannot say which wins; that needs measurements or a quantitative model. Longer chains are usually weaker, because each step passes on only part of the change, so the map starts with chains of up to 4 arrows and says which way the most direct chains point. You can allow up to 8. Arrows also run on very different time scales: interception changes within minutes, base saturation over decades, podzolisation over centuries.</p>
+      <p>The sources were chosen by the authors from textbooks and review papers, not through a systematic search, so some arrows have less support than others. A systematic review of the evidence for every arrow is in progress and will be released as version 2.</p>
       <p>Most arrows hold for temperate and boreal forests on mineral soils. Where an arrow holds only under certain conditions, its note says so. Some links that are real but weak or disputed are left out to keep the map readable, and it does not cover peat soils, fire or groundwater-affected soils.</p>
       <p>Use it to think through a question, plan what to measure and explain results. It is not a substitute for a model or for local data.</p>
       <h4>Adding or changing an arrow</h4>
@@ -117,8 +119,8 @@
   <p>Created by Waleed Ramzan (design and initial idea) and Amatul Jameel (review, hosting and management). It grew out of a project in the Landscape Ecology Project Seminar 2026/27 at the University of Göttingen. Ring layout after Mulder’s chart of nutrient interactions. Code under the MIT licence, content under CC BY 4.0.</p>
 </div></footer>
 
-<script src="data/network.js?v=1"></script>
-<script src="assets/js/app.js?v=3"></script>
+<script src="data/network.js?v=2"></script>
+<script src="assets/js/app.js?v=4"></script>
 <script>
 /* shows a red notice if a file of the site did not load (for example after an incomplete upload) */
 (function () {

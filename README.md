@@ -2,7 +2,7 @@
 
 An interactive map of how climate, topography, trees, management and soil properties affect each other in temperate forests. Pick any factor and follow a change along every chain of arrows, find what drives it, trace the routes between two factors, or list the feedback loops. Every arrow has a short mechanism and published sources.
 
-**Open the map:** https://amatulifa.github.io/soil-forest-cause-effect-map/ *(change this link if your repository has another name)*
+**Open the map:** https://waleedsoil.github.io/soil-forest-cause-effect-map/
 
 ![The map with the effects of more recalcitrant litter](docs/screenshot.jpg)
 
@@ -10,7 +10,11 @@ An interactive map of how climate, topography, trees, management and soil proper
 
 - **42 boxes** in 7 categories: site and climate, management, vegetation, radiation and water, soil structure, soil life and organic matter, soil chemistry.
 - **110 arrows**, each with a sign (+, − or “depends on conditions”), the mechanism in one or two sentences, where it holds, and its sources.
-- **33 sources**: textbooks and review papers in soil science, forest ecology and microclimate.
+- **33 sources**: textbooks and review papers in soil science, forest ecology and microclimate. All were checked against Crossref or publisher and library records; 30 have a DOI link.
+
+## Status: version 1.0
+
+The sources for the arrows were chosen by the authors from textbooks and review papers, not found by a systematic search. In version 1.0, 46 of the 110 arrows are supported only by textbooks, and one (harvest opens the canopy) follows from the definition and has no source. A systematic review of the evidence for every arrow, with a registered protocol and a confidence rating per arrow, is in progress and will be released as version 2. Until then, treat the map as a well-referenced draft.
 
 ## What you can do with it
 
@@ -75,7 +79,7 @@ An arrow:
 ```
 
 - `f` and `t`: the ids of the two boxes. `s`: `'+'`, `'-'` or `'0'` (depends on conditions).
-- `n`: the mechanism. `r`: keys of the sources in the `refs` list at the end of the file.
+- `n`: the mechanism. `r`: keys of the sources in the `refs` list at the end of the file. Add the source’s DOI to the `dois` list as well, so the page links to it.
 
 A mistake (an unknown id, sign or source key) does not break the page: the entry is skipped and a warning appears in the browser console (F12).
 
@@ -91,6 +95,7 @@ soil-forest-cause-effect-map/
 ├── assets/css/style.css    styles for light and dark mode
 ├── docs/screenshot.jpg     picture for this README
 ├── .nojekyll               tells GitHub Pages to serve the files as they are
+├── CITATION.cff            citation details, read by GitHub and Zenodo
 ├── LICENSE                 MIT licence for the code
 └── README.md
 ```
@@ -107,7 +112,7 @@ Plain HTML, CSS and JavaScript with no libraries, no build step and nothing load
    git add .
    git commit -m "Soil–Forest Cause–Effect Map"
    git branch -M main
-   git remote add origin https://github.com/amatulifa/soil-forest-cause-effect-map.git
+   git remote add origin https://github.com/waleedsoil/soil-forest-cause-effect-map.git
    git push -u origin main
    ```
 3. On GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch, Branch: main, / (root) → Save**.
@@ -120,7 +125,9 @@ If a red bar at the top of the page says that files did not load, a folder is mi
 - Code (`index.html`, `assets/`): [MIT](LICENSE).
 - Content (the boxes, arrows and texts in `data/network.js`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reuse it freely with credit.
 
-> Ramzan, W., Jameel, A. (2026). Soil–Forest Cause–Effect Map: an interactive map of causes and effects in temperate forest soils. https://amatulifa.github.io/soil-forest-cause-effect-map/
+> Ramzan, W., Jameel, A. (2026). Soil–Forest Cause–Effect Map: an interactive map of causes and effects in temperate forest soils (version 1.0.0). https://waleedsoil.github.io/soil-forest-cause-effect-map/
+
+GitHub shows the same citation under **Cite this repository** (from `CITATION.cff`). Once the Zenodo DOI exists, it will be added here.
 
 ## Credits
 

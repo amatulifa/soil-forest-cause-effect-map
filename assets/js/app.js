@@ -11,7 +11,13 @@ var $$ = function (q) { return Array.prototype.slice.call(document.querySelector
 var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
 /* ---------- data ---------- */
-var CATS = NET.categories, REFS = NET.refs || {}, BY = {};
+var CATS = NET.categories, REFS = NET.refs || {}, DOIS = NET.dois || {}, BY = {};
+/* a DOI link where the source has one, otherwise a search link */
+var srcLink = function (k) {
+  if (DOIS[k]) return '<a href="https://doi.org/' + esc(DOIS[k]) + '" target="_blank" rel="noopener">doi:' + esc(DOIS[k]) + '</a>';
+  var title = (REFS[k].split(/\)\.\s/)[1] || '').split('. ')[0];
+  return title ? '<a href="https://scholar.google.com/scholar?q=' + encodeURIComponent(title) + '" target="_blank" rel="noopener">find it</a>' : '';
+};
 var ALLN = NET.nodes.filter(function (n) {
   var ok = n.id && CATS[n.cat] && !BY[n.id];
   if (ok) BY[n.id] = n; else if (window.console) console.warn('Skipped a box with a missing or repeated id, or an unknown category:', n);
@@ -352,7 +358,7 @@ function panel() {
     h = '<span class="tag">Arrow</span><h3>' + esc(NM(e.f)) + ' ' + SGN(e.s) + ' ' + esc(lc(NM(e.t))) + '</h3>' +
       '<p class="sum">' + (e.s === '+' ? 'More ' + esc(lc(NM(e.f))) + ' raises ' + esc(lc(NM(e.t))) + '.' : e.s === '-' ? 'More ' + esc(lc(NM(e.f))) + ' lowers ' + esc(lc(NM(e.t))) + '.' : 'The effect of ' + esc(lc(NM(e.f))) + ' on ' + esc(lc(NM(e.t))) + ' depends on conditions.') + '</p>' +
       '<p>' + esc(e.n) + '</p>' + (e.c ? '<p class="meas"><b>Holds:</b> ' + esc(e.c) + '</p>' : '') +
-      (e.r.length ? '<h4>Sources</h4><ul class="refs" style="padding-left:18px">' + e.r.filter(function (k) { return REFS[k]; }).map(function (k) { return '<li>' + esc(REFS[k]) + '</li>'; }).join('') + '</ul>' : '') +
+      (e.r.length ? '<h4>Sources</h4><ul class="refs" style="padding-left:18px">' + e.r.filter(function (k) { return REFS[k]; }).map(function (k) { return '<li>' + esc(REFS[k]) + ' <small>' + srcLink(k) + '</small></li>'; }).join('') + '</ul>' : '') +
       '<div class="acts"><button type="button" class="btn" data-node="' + e.f + '">' + esc(NM(e.f)) + '</button><button type="button" class="btn" data-node="' + e.t + '">' + esc(NM(e.t)) + '</button></div>';
   } else if (ST.kind === 'loops') {
     var LL = VIEW.L, nr = LL.filter(function (l) { return l.s === 1; }).length, nb = LL.filter(function (l) { return l.s === -1; }).length;
@@ -555,9 +561,8 @@ function refList() {
   var use = {};
   ALLE.forEach(function (e) { e.r.forEach(function (k) { use[k] = (use[k] || 0) + 1; }); });
   $('#reflist').innerHTML = Object.keys(REFS).sort(function (a, b) { return REFS[a].localeCompare(REFS[b]); }).map(function (k) {
-    var title = (REFS[k].split(/\)\.\s/)[1] || '').split('. ')[0];
     return '<li id="ref-' + k + '">' + esc(REFS[k]) + ' <small>· ' + (use[k] || 0) + ' arrow' + (use[k] === 1 ? '' : 's') +
-      (title ? ' · <a href="https://scholar.google.com/scholar?q=' + encodeURIComponent(title) + '" target="_blank" rel="noopener">find it</a>' : '') + '</small></li>';
+      (srcLink(k) ? ' · ' + srcLink(k) : '') + '</small></li>';
   }).join('');
   var url = location.origin && location.origin !== 'null' ? location.origin + location.pathname : 'https://github.com/';
   $('#cite').textContent = 'Ramzan, W., Jameel, A. (' + new Date().getFullYear() + '). Soil–Forest Cause–Effect Map: an interactive map of causes and effects in temperate forest soils. ' + url;
