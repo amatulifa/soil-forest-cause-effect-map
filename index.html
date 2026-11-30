@@ -117,6 +117,7 @@
 
 <footer><div class="wrap">
   <p>Created by Waleed Ramzan (design and initial idea) and Amatul Jameel (review, hosting and management). It grew out of a project in the Landscape Ecology Project Seminar 2026/27 at the University of Göttingen. Ring layout after Mulder’s chart of nutrient interactions. Code under the MIT licence, content under CC BY 4.0.</p>
+  <p>Visits are counted with <a href="https://www.goatcounter.com">GoatCounter</a>, without cookies or personal data.</p>
 </div></footer>
 
 <script src="data/network.js?v=2"></script>
@@ -134,6 +135,25 @@
   d.style.cssText = 'background:#c0392b;color:#fff;padding:12px 16px;font:16px/1.4 system-ui,sans-serif';
   d.textContent = 'These files did not load: ' + miss.join(', ') + '. Upload the whole repository again (including the assets and data folders), wait a minute, then reload with Ctrl+Shift+R (Cmd+Shift+R on a Mac).';
   document.body.insertBefore(d, document.body.firstChild);
+})();
+</script>
+<!-- Visit counter. To change the GoatCounter site, edit the address on the next line only. -->
+<script data-goatcounter="https://soilforestmap.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+/* shows the total number of visits next to the other numbers at the top */
+(function () {
+  var tag = document.querySelector('script[data-goatcounter]'), box = document.getElementById('stats');
+  if (!tag || !box || !window.fetch) return;
+  fetch(tag.getAttribute('data-goatcounter').replace(/\/count$/, '/counter/TOTAL.json'))
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d || !d.count) return;
+      var s = document.createElement('span');
+      s.innerHTML = '<b></b>visits';
+      s.firstChild.textContent = d.count;
+      box.appendChild(s);
+    })
+    .catch(function () {});
 })();
 </script>
 </body>
